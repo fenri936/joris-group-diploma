@@ -1,0 +1,13 @@
+{
+  "name": "joris-group-diploma",
+  "version": "1.0.0",
+  "description": "Web module and analytics block for monitoring fleet load and logistics optimization for Joris Group.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "license": "UNLICENSED"
+}

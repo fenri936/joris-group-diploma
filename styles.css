@@ -1,0 +1,57 @@
+/* ===== JORIS GROUP — styles.css ===== */
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; }
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+/* Navigation */
+.nav-link { transition: color .2s; cursor: pointer; }
+.nav-link:hover, .nav-link.active { color: #EAB308; }
+
+/* Buttons */
+.btn-accent {
+  background: #EAB308;
+  color: #1F2937;
+  font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.btn-accent:hover { background: #ca9e00; transform: translateY(-1px); }
+
+.btn-dark {
+  background: #1F2937;
+  color: #fff;
+  font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.btn-dark:hover { background: #EAB308; color: #1F2937; transform: translateY(-1px); }
+
+.btn-outline {
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover { background: #fff; color: #1F2937; }
+
+/* Cards */
+.card { transition: box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.10); transform: translateY(-3px); }
+
+/* Inputs */
+input, textarea { font-family: 'Inter', sans-serif; }
+
+/* Status badges */
+.status-free { background: #dcfce7; color: #16a34a; }
+.status-busy { background: #fee2e2; color: #dc2626; }
+
+/* SPA Pages */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .3s ease; }
+
+/* Tracking result */
+.tracking-result { animation: fadeIn .4s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}

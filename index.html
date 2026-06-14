@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ТОВ «ДЖОРІС ГРУП»</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { accent: '#EAB308', dark: '#1F2937' },
+        fontFamily: { mont: ['Montserrat','sans-serif'], inter: ['Inter','sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<!-- Google Fonts & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<!-- Власні стилі -->
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-white text-dark">
+
+<!-- ===================== HEADER ===================== -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-dark/95 shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+    <span onclick="showPage('home')" class="text-white font-bold text-lg font-mont tracking-tight shrink-0 cursor-pointer">
+      ТОВ <span class="text-accent">«ДЖОРІС ГРУП»</span>
+    </span>
+    <nav class="hidden md:flex items-center gap-8">
+      <span onclick="showPage('home')"     id="nav-home"     class="nav-link active text-gray-300 text-sm font-medium">Головна</span>
+      <span onclick="showPage('fleet')"    id="nav-fleet"    class="nav-link text-gray-300 text-sm font-medium">Моніторинг автопарку</span>
+      <span onclick="showPage('tracking')" id="nav-tracking" class="nav-link text-gray-300 text-sm font-medium">Відстеження вантажу</span>
+      <span onclick="showPage('contact')"  id="nav-contact"  class="nav-link text-gray-300 text-sm font-medium">Контакти</span>
+    </nav>
+    <a href="tel:+380441234567" class="hidden md:flex items-center gap-2 text-accent font-semibold text-sm shrink-0">
+      <i class="fa fa-phone"></i> (044) 123-45-67
+    </a>
+    <button id="burger" class="md:hidden text-white text-xl"><i class="fa fa-bars"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-gray-700 px-6 py-4 flex flex-col gap-4">
+    <span onclick="showPage('home');closeMobile()"     class="text-gray-300 text-sm font-medium cursor-pointer">Головна</span>
+    <span onclick="showPage('fleet');closeMobile()"    class="text-gray-300 text-sm font-medium cursor-pointer">Моніторинг автопарку</span>
+    <span onclick="showPage('tracking');closeMobile()" class="text-gray-300 text-sm font-medium cursor-pointer">Відстеження вантажу</span>
+    <span onclick="showPage('contact');closeMobile()"  class="text-gray-300 text-sm font-medium cursor-pointer">Контакти</span>
+    <a href="tel:+380441234567" class="text-accent font-semibold text-sm"><i class="fa fa-phone mr-2"></i>(044) 123-45-67</a>
+  </div>
+</header>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- 1. HERO -->
+  <section class="min-h-screen bg-dark flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 py-24 w-full">
+      <div class="max-w-4xl">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-4">B2B Логістичні рішення</p>
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6" style="line-height:120%">
+          Комплексне забезпечення<br class="hidden md:block"/> вашого бізнесу
+        </h1>
+        <p class="text-xl text-gray-400 mb-10 tracking-wider">
+          Логістика &nbsp;|&nbsp; Транспорт &nbsp;|&nbsp; Постачання
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="showPage('fleet')" class="btn-accent px-8 py-4 rounded text-base font-mont">
+            <i class="fa fa-truck mr-2"></i> Автопарк
+          </button>
+          <button onclick="showPage('tracking')" class="btn-outline px-8 py-4 rounded text-base font-mont">
+            <i class="fa fa-search mr-2"></i> Відстежити вантаж
+          </button>
+        </div>
+        <div class="mt-16 grid grid-cols-3 gap-6 border-t border-gray-700 pt-10">
+          <div><p class="text-3xl font-bold text-white font-mont">8+</p><p class="text-gray-400 text-sm mt-1">Одиниць техніки</p></div>
+          <div><p class="text-3xl font-bold text-accent font-mont">100%</p><p class="text-gray-400 text-sm mt-1">Офіційний документообіг</p></div>
+          <div><p class="text-3xl font-bold text-white font-mont">24/7</p><p class="text-gray-400 text-sm mt-1">Підтримка клієнтів</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ШВИДКЕ ЗАМОВЛЕННЯ -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Зв'яжіться з нами</p>
+        <h2 class="text-3xl font-semibold text-dark font-mont" style="line-height:120%">ШВИДКЕ ЗАМОВЛЕННЯ / ЗАПИТ ЦІНИ</h2>
+        <p class="text-gray-500 mt-4">Заповніть форму і наш менеджер зв'яжеться з вами протягом 30 хвилин</p>
+      </div>
+
+      <form id="order-form" class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-gray-100 p-8 md:p-12" onsubmit="submitForm(event)">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-dark mb-2">ПІБ Клієнта *</label>
+            <input required type="text" placeholder="Іваненко Іван Іванович"
+              class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-dark mb-2">Телефон *</label>
+            <input required type="tel" placeholder="+38 (0__) ___-__-__"
+              class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"/>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-dark mb-2">Компанія</label>
+          <input type="text" placeholder="ТОВ «Назва компанії»"
+            class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"/>
+        </div>
+        <div class="mb-8">
+          <label class="block text-sm font-medium text-dark mb-2">Текст потреби *</label>
+          <textarea required rows="5" placeholder="Опишіть вашу потребу: маршрут, вантаж, терміни..."
+            class="w-full bg-gray-100 border border-gray-200 rounded-lg px-4 py-3 text-sm resize-none focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"></textarea>
+        </div>
+
+        <button type="submit" class="btn-dark w-full py-4 rounded-lg text-base font-mont tracking-wide">
+          Відправити запит
+        </button>
+
+        <div id="form-success" class="hidden mt-4 text-center text-green-600 font-medium text-sm">
+          <i class="fa fa-check-circle mr-1"></i> Дякуємо! Ваш запит прийнято. Ми зв'яжемося з вами найближчим часом.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. ПЕРЕВАГИ -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Наші переваги</p>
+        <h2 class="text-3xl font-semibold text-dark font-mont" style="line-height:120%">Чому обирають нас</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-white border border-gray-100 rounded-xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fa fa-truck text-accent text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark font-mont mb-3">Власний автопарк</h3>
+          <p class="text-gray-500 text-base leading-relaxed">Швидка доставка без посередників. Повний контроль на всіх етапах перевезення.</p>
+        </div>
+        <div class="card bg-dark rounded-xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-accent/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="fa fa-box-open text-accent text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-white font-mont mb-3">Прямі поставки</h3>
+          <p class="text-gray-400 text-base leading-relaxed">Співпраця з виробниками напряму. Найкращі ціни без зайвих націнок.</p>
+        </div>
+        <div class="card bg-white border border-gray-100 rounded-xl p-8 shadow-sm">
+          <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fa fa-file-contract text-accent text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-dark font-mont mb-3">Офіційний документообіг</h3>
+          <p class="text-gray-500 text-base leading-relaxed">Повний пакет документів для юридичних осіб. Прозорість на кожному кроці.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-8 mb-10 pb-10 border-b border-gray-700">
+        <div>
+          <p class="text-white font-bold text-lg font-mont mb-2">ТОВ <span class="text-accent">«ДЖОРІС ГРУП»</span></p>
+          <p class="text-gray-400 text-sm leading-relaxed">Комплексне логістичне забезпечення вашого бізнесу. Надійний партнер у B2B сегменті.</p>
+        </div>
+        <div>
+          <p class="text-white font-semibold font-mont mb-4 text-sm tracking-wide uppercase">Навігація</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><span onclick="showPage('home')"     class="hover:text-accent transition-colors cursor-pointer">Головна</span></li>
+            <li><span onclick="showPage('fleet')"    class="hover:text-accent transition-colors cursor-pointer">Моніторинг автопарку</span></li>
+            <li><span onclick="showPage('tracking')" class="hover:text-accent transition-colors cursor-pointer">Відстеження вантажу</span></li>
+            <li><span onclick="showPage('contact')"  class="hover:text-accent transition-colors cursor-pointer">Контакти</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold font-mont mb-4 text-sm tracking-wide uppercase">Контакти</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><i class="fa fa-phone mr-2 text-accent"></i><a href="tel:+380441234567" class="hover:text-accent transition-colors">(044) 123-45-67</a></li>
+            <li><i class="fa fa-envelope mr-2 text-accent"></i>info@djoris-group.ua</li>
+            <li><i class="fa fa-map-marker-alt mr-2 text-accent"></i>м. Дніпро, вул. Коцюбинського, 16б</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-400 text-sm">© 2026 ТОВ «ДЖОРІС ГРУП». Всі права захищені.</p>
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="text-gray-400 hover:text-accent transition-colors">Політика конфіденційності</a>
+          <a href="#" class="text-gray-400 hover:text-accent transition-colors">Умови використання</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== PAGE: FLEET ===================== -->
+<div id="page-fleet" class="page">
+  <div class="pt-20 min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-center gap-2 text-sm text-gray-400 mb-10">
+        <span onclick="showPage('home')" class="hover:text-accent cursor-pointer transition-colors">Головна</span>
+        <i class="fa fa-chevron-right text-xs"></i>
+        <span class="text-dark font-medium">Моніторинг автопарку</span>
+      </div>
+      <div class="mb-12">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Реальний час</p>
+        <h2 class="text-3xl font-semibold text-dark font-mont" style="line-height:120%">Моніторинг автопарку</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-8 flex items-center gap-5">
+          <div class="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center shrink-0">
+            <i class="fa fa-truck text-dark text-xl"></i>
+          </div>
+          <div><p class="text-gray-500 text-sm mb-1">Всього авто</p><p id="fleet-total" class="text-4xl font-bold text-dark font-mont">0</p></div>
+        </div>
+        <div class="bg-white rounded-xl border border-green-100 shadow-sm p-8 flex items-center gap-5">
+          <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
+            <i class="fa fa-circle-check text-green-500 text-xl"></i>
+          </div>
+          <div><p class="text-gray-500 text-sm mb-1">Вільні</p><p id="fleet-free" class="text-4xl font-bold text-green-600 font-mont">0</p></div>
+        </div>
+        <div class="bg-white rounded-xl border border-red-100 shadow-sm p-8 flex items-center gap-5">
+          <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center shrink-0">
+            <i class="fa fa-route text-red-500 text-xl"></i>
+          </div>
+          <div><p class="text-gray-500 text-sm mb-1">В рейсі</p><p id="fleet-busy" class="text-4xl font-bold text-red-500 font-mont">0</p></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+          <h3 class="font-semibold text-dark font-mont text-base">Транспортні засоби</h3>
+          <span id="fleet-updated" class="text-xs text-gray-400">Оновлення даних...</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-100">
+                <th class="text-left px-6 py-4 text-gray-500 font-medium">ID</th>
+                <th class="text-left px-6 py-4 text-gray-500 font-medium">Марка / Модель</th>
+                <th class="text-left px-6 py-4 text-gray-500 font-medium">Держ. номер</th>
+                <th class="text-left px-6 py-4 text-gray-500 font-medium">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-table-body" class="divide-y divide-gray-50">
+              <tr>
+                <td colspan="4" class="px-6 py-8 text-center text-gray-400">Завантаження даних автопарку...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="bg-dark text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400 text-sm">© 2026 ТОВ «ДЖОРІС ГРУП». Всі права захищені.</p>
+      <div class="flex gap-6 text-sm">
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Політика конфіденційності</a>
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Умови використання</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== PAGE: TRACKING ===================== -->
+<div id="page-tracking" class="page">
+  <div class="pt-20 min-h-screen bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-center gap-2 text-sm text-gray-400 mb-10">
+        <span onclick="showPage('home')" class="hover:text-accent cursor-pointer transition-colors">Головна</span>
+        <i class="fa fa-chevron-right text-xs"></i>
+        <span class="text-dark font-medium">Відстеження вантажу</span>
+      </div>
+      <div class="mb-12">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">GPS Трекінг</p>
+        <h2 class="text-3xl font-semibold text-dark font-mont" style="line-height:120%">Відстеження вантажу</h2>
+      </div>
+      <div class="max-w-2xl">
+        <div class="flex gap-3 mb-3">
+          <input id="track-input" type="text" placeholder="Наприклад: ORD-001"
+            class="flex-1 bg-gray-100 border border-gray-200 rounded-lg px-5 py-4 text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            onkeydown="if(event.key==='Enter')trackOrder()"/>
+          <button onclick="trackOrder()" class="btn-dark px-8 py-4 rounded-lg text-sm font-mont shrink-0">
+            <i class="fa fa-search mr-2"></i>Знайти
+          </button>
+        </div>
+        <p class="text-gray-400 text-xs mb-8">
+          <i class="fa fa-info-circle mr-1 text-accent"></i>
+          Доступні тестові коди: <span class="font-semibold text-gray-600">ORD-001...ORD-006</span>
+        </p>
+        <div id="track-result"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="bg-dark text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400 text-sm">© 2026 ТОВ «ДЖОРІС ГРУП». Всі права захищені.</p>
+      <div class="flex gap-6 text-sm">
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Політика конфіденційності</a>
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Умови використання</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== PAGE: CONTACT ===================== -->
+<div id="page-contact" class="page">
+  <div class="pt-20 min-h-screen bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-center gap-2 text-sm text-gray-400 mb-10">
+        <span onclick="showPage('home')" class="hover:text-accent cursor-pointer transition-colors">Головна</span>
+        <i class="fa fa-chevron-right text-xs"></i>
+        <span class="text-dark font-medium">Контакти</span>
+      </div>
+      <div class="mb-12">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Зв'яжіться з нами</p>
+        <h2 class="text-3xl font-semibold text-dark font-mont" style="line-height:120%">Контактна інформація</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- LEFT: Info -->
+        <div class="space-y-8">
+          <!-- Phones -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                <i class="fa fa-phone text-accent"></i>
+              </div>
+              <h3 class="font-semibold text-dark font-mont">Телефони</h3>
+            </div>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li><a href="tel:+380441234567" class="hover:text-accent transition-colors">(044) 123-45-67 — Приймальня</a></li>
+              <li><a href="tel:+380671234567" class="hover:text-accent transition-colors">(067) 123-45-67 — Відділ логістики</a></li>
+              <li><a href="tel:+380991234567" class="hover:text-accent transition-colors">(099) 123-45-67 — Диспетчер (24/7)</a></li>
+            </ul>
+          </div>
+          <!-- Email -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                <i class="fa fa-envelope text-accent"></i>
+              </div>
+              <h3 class="font-semibold text-dark font-mont">Email</h3>
+            </div>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li><a href="mailto:info@djoris-group.ua" class="hover:text-accent transition-colors">info@djoris-group.ua — Загальні питання</a></li>
+              <li><a href="mailto:logistics@djoris-group.ua" class="hover:text-accent transition-colors">logistics@djoris-group.ua — Логістика</a></li>
+            </ul>
+          </div>
+          <!-- Address + Hours -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                  <i class="fa fa-map-marker-alt text-accent"></i>
+                </div>
+                <h3 class="font-semibold text-dark font-mont">Адреса</h3>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed">м. Дніпро,<br/>вул. Коцюбинського, 16б,<br/>офіс 301</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                  <i class="fa fa-clock text-accent"></i>
+                </div>
+                <h3 class="font-semibold text-dark font-mont">Години роботи</h3>
+              </div>
+              <ul class="text-sm text-gray-600 space-y-1">
+                <li>Пн–Пт: <span class="font-medium text-dark">08:00–18:00</span></li>
+                <li>Сб: <span class="font-medium text-dark">09:00–14:00</span></li>
+                <li>Нд: <span class="text-gray-400">Вихідний</span></li>
+                <li class="text-accent font-medium text-xs mt-2"><i class="fa fa-phone mr-1"></i>Диспетчер — 24/7</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Requisites -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center shrink-0">
+                <i class="fa fa-file-invoice text-accent"></i>
+              </div>
+              <h3 class="font-semibold text-dark font-mont">Реквізити</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+              <li class="flex justify-between"><span class="text-gray-400">Назва:</span> <span class="font-medium text-dark text-right">ТОВ «ДЖОРІС ГРУП»</span></li>
+              <li class="flex justify-between"><span class="text-gray-400">ЄДРПОУ:</span> <span class="font-medium text-dark font-mono">1234567</span></li>
+              <li class="flex justify-between"><span class="text-gray-400">Банк:</span> <span class="font-medium text-dark text-right">АТ «Приватбанк»</span></li>
+              <li class="flex flex-col gap-1">
+                <span class="text-gray-400">IBAN:</span>
+                <span class="font-medium text-dark font-mono text-xs bg-gray-50 px-3 py-2 rounded-lg tracking-wide">UA12 3456 7890 0000 0001 2345 6789 0</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: Map placeholder -->
+        <div class="flex flex-col">
+          <div class="bg-gray-200 rounded-xl overflow-hidden flex-1 min-h-96 flex flex-col items-center justify-center relative shadow-sm border border-gray-200" style="min-height:520px">
+            <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1F2937" stroke-width="0.5"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)"/>
+              <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#1F2937" stroke-width="2" opacity="0.3"/>
+              <line x1="35%" y1="0" x2="35%" y2="100%" stroke="#1F2937" stroke-width="2" opacity="0.3"/>
+              <line x1="65%" y1="0" x2="65%" y2="100%" stroke="#1F2937" stroke-width="1.5" opacity="0.2"/>
+              <line x1="0" y1="30%" x2="100%" y2="30%" stroke="#1F2937" stroke-width="1.5" opacity="0.2"/>
+              <line x1="0" y1="70%" x2="100%" y2="70%" stroke="#1F2937" stroke-width="1" opacity="0.15"/>
+              <rect x="10%" y="35%" width="18%" height="12%" rx="3" fill="#1F2937" opacity="0.07"/>
+              <rect x="42%" y="55%" width="15%" height="10%" rx="3" fill="#1F2937" opacity="0.07"/>
+              <rect x="68%" y="33%" width="20%" height="14%" rx="3" fill="#1F2937" opacity="0.07"/>
+              <rect x="10%" y="55%" width="12%" height="8%" rx="3" fill="#1F2937" opacity="0.07"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center text-center px-6">
+              <div class="w-16 h-16 bg-dark rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <i class="fa fa-map-marker-alt text-accent text-2xl"></i>
+              </div>
+              <p class="text-dark font-bold font-mont text-lg mb-1">Карта розташування</p>
+              <p class="text-gray-500 text-sm mb-4">м. Дніпро, вул. Коцюбинського, 16б</p>
+              <a href="https://maps.google.com" target="_blank"
+                class="btn-dark px-6 py-3 rounded-lg text-sm font-mont inline-flex items-center gap-2">
+                <i class="fa fa-external-link-alt"></i> Відкрити у Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="bg-dark text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-400 text-sm">© 2026 ТОВ «ДЖОРІС ГРУП». Всі права захищені.</p>
+      <div class="flex gap-6 text-sm">
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Політика конфіденційності</a>
+        <a href="#" class="text-gray-400 hover:text-accent transition-colors">Умови використання</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Власний JS -->
+<script src="main.js"></script>
+</body>
+</html>
