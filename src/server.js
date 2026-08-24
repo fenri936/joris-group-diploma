@@ -1,5 +1,5 @@
 // ===== JORIS GROUP - API server with SQLite =====
-// Start: node server.js
+// Start: node src/server.js
 // API: http://localhost:3000
 
 const http = require('http');
@@ -8,7 +8,9 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const DB_FILE = path.join(__dirname, 'joris_group.db');
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const DB_FILE = path.join(ROOT_DIR, 'data', 'joris-group.sqlite');
 const db = new DatabaseSync(DB_FILE);
 
 const MIME_TYPES = {
@@ -64,8 +66,8 @@ function serveStatic(req, res, url) {
     return false;
   }
 
-  const filePath = path.normalize(path.join(__dirname, pathname));
-  if (!filePath.startsWith(__dirname + path.sep)) return false;
+  const filePath = path.normalize(path.join(PUBLIC_DIR, pathname));
+  if (!filePath.startsWith(PUBLIC_DIR + path.sep)) return false;
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return false;
 
   res.writeHead(200, {
@@ -601,7 +603,7 @@ const server = http.createServer(async (req, res) => {
 
 server.on('error', error => {
   if (error.code === 'EADDRINUSE') {
-    console.error(`Порт ${PORT} вже зайнятий. Закрийте старий сервер або запустіть тільки один node server.js.`);
+    console.error(`Порт ${PORT} вже зайнятий. Закрийте старий сервер або запустіть тільки один npm start.`);
     process.exit(1);
   }
   throw error;

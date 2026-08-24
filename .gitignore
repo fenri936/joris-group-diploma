@@ -3,3 +3,9 @@ npm-debug.log*
 .env
 .DS_Store
 Thumbs.db
+*.log
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.backup_*.db
+outputs/

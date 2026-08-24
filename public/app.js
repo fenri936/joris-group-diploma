@@ -1,6 +1,9 @@
-/* ===== JORIS GROUP - main.js ===== */
+/* ===== JORIS GROUP - app.js ===== */
 
-const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+const isLocalPage = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+const API_BASE = window.location.protocol === 'file:' || (isLocalPage && window.location.port !== '3000')
+  ? 'http://localhost:3000'
+  : '';
 const pages = ['home', 'fleet', 'tracking', 'contact'];
 
 let fleetLoaded = false;
@@ -194,7 +197,7 @@ async function loadFleet() {
     body.innerHTML = `
       <tr>
         <td colspan="4" class="px-6 py-8 text-center text-red-500">
-          Не вдалося завантажити автопарк. Переконайтеся, що server.js запущено.
+          Не вдалося завантажити автопарк. Переконайтеся, що src/server.js запущено.
         </td>
       </tr>`;
   }

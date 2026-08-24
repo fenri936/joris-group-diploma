@@ -1,10 +1,11 @@
 {
-  "name": "joris-group-diploma",
+  "name": "joris-group-logistics-dashboard",
   "version": "1.0.0",
-  "description": "Web module and analytics block for monitoring fleet load and logistics optimization for Joris Group.",
-  "main": "server.js",
+  "description": "Node.js logistics dashboard for Joris Group with fleet monitoring, order tracking, and SQLite-backed analytics.",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
   },
   "engines": {
     "node": ">=24.0.0 <25.0.0"

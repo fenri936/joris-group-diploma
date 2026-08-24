@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: joris-group-diploma
+    name: joris-group-logistics-dashboard
     runtime: node
     plan: free
     buildCommand: npm install
